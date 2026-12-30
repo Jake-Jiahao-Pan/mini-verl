@@ -1,0 +1,84 @@
+{
+  "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch_version": "2.10.0+cu128",
+  "vocab_logits_wall": [
+    {
+      "num_tokens": 512,
+      "vocab_size": 151936,
+      "naive_ms": 44.39,
+      "naive_extra_vram_mb": 1789.51,
+      "naive_oom": false,
+      "triton_chunk128_ms": 20.05,
+      "triton_chunk128_extra_vram_mb": 84.07,
+      "triton_chunk256_ms": 13.02,
+      "triton_chunk256_extra_vram_mb": 158.26
+    },
+    {
+      "num_tokens": 1024,
+      "vocab_size": 151936,
+      "naive_ms": 87.76,
+      "naive_extra_vram_mb": 3565.76,
+      "naive_oom": false,
+      "triton_chunk128_ms": 32.89,
+      "triton_chunk128_extra_vram_mb": 77.71,
+      "triton_chunk256_ms": 23.14,
+      "triton_chunk256_extra_vram_mb": 151.9
+    },
+    {
+      "num_tokens": 2048,
+      "vocab_size": 151936,
+      "naive_ms": null,
+      "naive_extra_vram_mb": null,
+      "naive_oom": true,
+      "triton_chunk128_ms": 65.64,
+      "triton_chunk128_extra_vram_mb": 81.6,
+      "triton_chunk256_ms": 46.15,
+      "triton_chunk256_extra_vram_mb": 155.79
+    },
+    {
+      "num_tokens": 4096,
+      "vocab_size": 151936,
+      "naive_ms": null,
+      "naive_extra_vram_mb": null,
+      "naive_oom": true,
+      "triton_chunk128_ms": 131.23,
+      "triton_chunk128_extra_vram_mb": 88.27,
+      "triton_chunk256_ms": 92.16,
+      "triton_chunk256_extra_vram_mb": 162.45
+    }
+  ],
+  "fwd_bwd_operators": [
+    {
+      "op": "RMSNorm (2048x896 fwd+bwd)",
+      "pytorch_ms": 1.149,
+      "triton_ms": 0.625,
+      "speedup": 1.84,
+      "pytorch_peak_mb": 84.1,
+      "triton_peak_mb": 39.1
+    },
+    {
+      "op": "SwiGLU (2048x4864 fwd+bwd)",
+      "pytorch_ms": 1.353,
+      "triton_ms": 0.83,
+      "speedup": 1.63,
+      "pytorch_peak_mb": 168.1,
+      "triton_peak_mb": 149.1
+    },
+    {
+      "op": "RoPE Q+K (8x256 fwd+bwd)",
+      "pytorch_ms": 1.381,
+      "triton_ms": 0.575,
+      "speedup": 2.4,
+      "pytorch_peak_mb": 153.4,
+      "triton_peak_mb": 147.6
+    },
+    {
+      "op": "GRPO+KL Loss (8192 toks fwd+bwd)",
+      "pytorch_ms": 3.688,
+      "triton_ms": 2.137,
+      "speedup": 1.73,
+      "pytorch_peak_mb": 144.3,
+      "triton_peak_mb": 143.9
+    }
+  ]
+}

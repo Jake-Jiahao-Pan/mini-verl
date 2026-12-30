@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background (high contrast in both GitHub light and dark themes) -->
+  <rect x="0" y="0" width="1100" height="560" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-size="20" font-weight="700" fill="#0f172a">mini-verl: Colocated RLVR / GRPO Post-Training Engine</text>
+  <text x="36" y="65" font-size="13" fill="#475569">Single-GPU Train + Serve colocation bridging Triton Forward/Backward kernels with lite-paged-infer</text>
+
+  <!-- Outer container: Single 8 GB GPU -->
+  <rect x="28" y="84" width="1044" height="450" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="44" y="108" font-size="12" font-weight="700" fill="#64748b">SINGLE 8 GB GPU (RTX 4070) — RESIDENT (~3.3 GB) OR SLEEP/WAKE (~1.2 GB) COLOCATION</text>
+
+  <!-- Column 1: Rollout Stage (lite-paged-infer) -->
+  <rect x="48" y="128" width="308" height="240" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="66" y="154" font-size="15" font-weight="700" fill="#1e40af">1. Paged Rollout Worker</text>
+  <text x="66" y="174" font-size="12" fill="#1d4ed8">lite_paged_infer.PagedLLMEngine</text>
+
+  <rect x="66" y="190" width="272" height="52" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="78" y="211" font-size="12" font-weight="600" fill="#0f172a">Leader-Warmed Prefix Cache (APC)</text>
+  <text x="78" y="230" font-size="11" fill="#475569">Prefill 1 leader/prompt, reuse KV blocks across G</text>
+
+  <rect x="66" y="254" width="272" height="46" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="78" y="273" font-size="12" font-weight="600" fill="#0f172a">W8A16 Triton Decode + CUDA Graphs</text>
+  <text x="78" y="290" font-size="11" fill="#475569">Halves duplicate rollout weight footprint (~510 MB)</text>
+
+  <rect x="66" y="312" width="272" height="40" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="78" y="336" font-size="11.5" font-weight="600" fill="#1e3a8a">Optional sleep() / wake() frees KV + Graphs</text>
+
+  <!-- Column 2: Verifiers & Advantages -->
+  <rect x="396" y="128" width="272" height="146" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+  <text x="414" y="154" font-size="15" font-weight="700" fill="#065f46">2. Verifiable Rewards</text>
+  <text x="414" y="174" font-size="12" fill="#047857">Rule-based AST &amp; Math Evaluators</text>
+
+  <rect x="414" y="188" width="236" height="36" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="424" y="210" font-size="11.5" font-weight="600" fill="#0f172a">Countdown AST + GSM8K Verifier</text>
+
+  <rect x="414" y="232" width="236" height="28" rx="6" fill="#d1fae5" stroke="#34d399" stroke-width="1.2"/>
+  <text x="424" y="250" font-size="11.5" font-weight="600" fill="#064e3b">Group Advantages: (r - mean) / std</text>
+
+  <!-- Column 2 Lower: Reference Policy Zero-VRAM Toggle -->
+  <rect x="396" y="294" width="272" height="74" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="414" y="320" font-size="14" font-weight="700" fill="#115e59">3. Zero-VRAM Ref LogProbs</text>
+  <text x="414" y="340" font-size="11.5" fill="#0f766e">disable_lora_adapters(actor)</text>
+  <text x="414" y="357" font-size="11" fill="#475569">Toggles LoRA scale=0 for old/ref KL pass</text>
+
+  <!-- Column 3: Actor Policy Update + Triton Backward + ZeRO -->
+  <rect x="708" y="128" width="344" height="240" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="726" y="154" font-size="15" font-weight="700" fill="#5b21b6">4. Actor Update &amp; Triton Kernels</text>
+  <text x="726" y="174" font-size="12" fill="#6d28d9">Custom torch.autograd.Function Backwards</text>
+
+  <rect x="726" y="190" width="308" height="52" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="738" y="211" font-size="12" font-weight="600" fill="#0f172a">Chunked Fused LogProb (152K Vocab)</text>
+  <text x="738" y="230" font-size="11" fill="#475569">Online LSE + in-place logit grad tile (128x152K)</text>
+
+  <rect x="726" y="252" width="308" height="50" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="738" y="272" font-size="12" font-weight="600" fill="#0f172a">Triton RMSNorm, SwiGLU, RoPE, GRPO Loss</text>
+  <text x="738" y="290" font-size="11" fill="#475569">Selective layer checkpointing + asymmetric clip/KL</text>
+
+  <rect x="726" y="312" width="308" height="40" rx="6" fill="#ede9fe" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="738" y="336" font-size="11.5" font-weight="600" fill="#4c1d95">Gloo ZeRO-1/2 Sharded AdamW + CPU Offload</text>
+
+  <!-- Bottom Return Loop: In-place W8A16 Weight Sync -->
+  <rect x="148" y="422" width="804" height="84" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="172" y="448" font-size="14.5" font-weight="700" fill="#92400e">5. Merged LoRA -&gt; W8A16 In-Place Weight Sync (CUDA Graph Address Preserving)</text>
+  <text x="172" y="470" font-size="12" fill="#78350f">export_merged_hf_state_dict() computes base + (alpha/rank) B@A, re-quantizes INT8 per-channel scales,</text>
+  <text x="172" y="489" font-size="12" fill="#78350f">and executes .copy_() directly into existing PagedLLMEngine buffers + invalidates stale APC hashes.</text>
+
+  <!-- Arrows -->
+  <line x1="356" y1="202" x2="390" y2="202" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <line x1="532" y1="274" x2="532" y2="288" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
+  <line x1="668" y1="331" x2="702" y2="331" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
+  <line x1="668" y1="202" x2="702" y2="202" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-violet)"/>
+  <path d="M 880 368 L 880 416" stroke="#d97706" stroke-width="2.4" fill="none" marker-end="url(#arrow-amber)"/>
+  <path d="M 148 464 L 116 464 L 116 374" stroke="#d97706" stroke-width="2.4" fill="none" marker-end="url(#arrow-amber)"/>
+</svg>
